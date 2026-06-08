@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+@import "./styles/theme.css";
+
+.message-box::-webkit-scrollbar{
+    display: none;
+}
+
+.message-box {
+    scroll-behavior: smooth;
+}

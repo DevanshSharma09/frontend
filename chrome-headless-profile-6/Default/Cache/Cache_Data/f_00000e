@@ -1,0 +1,615 @@
+import {
+  require_react
+} from "/node_modules/.vite/deps/chunk-BQYK6RGN.js?v=cb385190";
+import {
+  __toESM
+} from "/node_modules/.vite/deps/chunk-G3PMV62Z.js?v=cb385190";
+
+// node_modules/markdown-to-jsx/dist/index.modern.js
+var n = __toESM(require_react());
+function t() {
+  return t = Object.assign ? Object.assign.bind() : function(n2) {
+    for (var t2 = 1; t2 < arguments.length; t2++) {
+      var r2 = arguments[t2];
+      for (var e2 in r2) ({}).hasOwnProperty.call(r2, e2) && (n2[e2] = r2[e2]);
+    }
+    return n2;
+  }, t.apply(null, arguments);
+}
+var r = ["strong", "em", "del", "mark"];
+var e = [["**", r[0]], ["__", r[0]], ["~~", r[2]], ["==", r[3]], ["*", "em"], ["_", "em"]];
+function o(n2, t2) {
+  for (var r2 = 1, e2 = t2 + 1; e2 < n2.length && r2 > 0; ) "\\" !== n2[e2] ? ("[" === n2[e2] && r2++, "]" === n2[e2] && r2--, e2++) : e2 += 2;
+  if (0 === r2 && e2 < n2.length && ("(" === n2[e2] || "[" === n2[e2])) {
+    var o2 = "(" === n2[e2] ? ")" : "]", u2 = 1;
+    for (e2++; e2 < n2.length && u2 > 0; ) "\\" !== n2[e2] ? ("(" === n2[e2] && ")" === o2 && u2++, n2[e2] === o2 && u2--, e2++) : e2 += 2;
+    if (0 === u2) return e2;
+  }
+  return -1;
+}
+function u(n2, t2) {
+  if (!t2 || !t2.inline && !t2.simple) return null;
+  var r2 = n2[0];
+  if ("*" !== r2 && "_" !== r2 && "~" !== r2 && "=" !== r2) return null;
+  for (var u2 = "", a2 = 0, c2 = "", i2 = 0; i2 < 6; i2++) {
+    var l2 = e[i2][0];
+    if (n2.startsWith(l2) && n2.length >= 2 * l2.length) {
+      u2 = l2, a2 = l2.length, c2 = e[i2][1];
+      break;
+    }
+  }
+  if (!u2) return null;
+  for (var f2 = a2, s2 = false, _2 = false, d2 = "", p2 = 0, y2 = "", h2 = false, m2 = ""; f2 < n2.length; ) {
+    var g2 = n2[f2];
+    if (h2) y2 += g2, h2 = false, m2 = g2, f2++;
+    else if ("\\" !== g2) if ("`" !== g2 || 0 !== p2) {
+      if ("[" === g2 && !s2 && 0 === p2) {
+        var k2 = o(n2, f2);
+        if (-1 !== k2) {
+          y2 += n2.slice(f2, k2), f2 = k2, m2 = n2[k2 - 1];
+          continue;
+        }
+      }
+      if (_2) y2 += g2, d2 ? g2 === d2 && (d2 = "") : '"' === g2 || "'" === g2 ? d2 = g2 : ">" === g2 && (_2 = false), m2 = g2, f2++;
+      else if ("<" !== g2 || s2) {
+        if ("\n" === g2 && "\n" === m2 && !s2 && 0 === p2) return null;
+        if (!s2 && 0 === p2) {
+          for (var v2 = 0; f2 + v2 < n2.length && n2[f2 + v2] === u2[0]; ) v2++;
+          if (v2 >= a2 && (1 !== a2 || "*" !== u2 && "_" !== u2 || n2[f2 - 1] !== u2 && n2[f2 + 1] !== u2)) {
+            var x2 = [n2.slice(0, f2 + v2), c2, y2 + n2.slice(f2 + a2, f2 + v2)];
+            return x2.index = 0, x2.input = n2, x2;
+          }
+        }
+        y2 += g2, m2 = g2, f2++;
+      } else {
+        var q2 = n2[f2 + 1], b2 = n2.indexOf(">", f2);
+        if (-1 !== b2) {
+          var S2 = n2.slice(f2, b2 + 1).endsWith("/>");
+          "/" === q2 ? p2 = Math.max(0, p2 - 1) : S2 || p2++;
+        }
+        _2 = true, y2 += g2, m2 = g2, f2++;
+      }
+    } else s2 = !s2, y2 += g2, m2 = g2, f2++;
+    else y2 += g2, h2 = true, m2 = g2, f2++;
+  }
+  return null;
+}
+var a = ["children", "options"];
+var c = { blockQuote: "0", breakLine: "1", breakThematic: "2", codeBlock: "3", codeFenced: "4", codeInline: "5", footnote: "6", footnoteReference: "7", gfmTask: "8", heading: "9", headingSetext: "10", htmlBlock: "11", htmlComment: "12", htmlSelfClosing: "13", image: "14", link: "15", linkAngleBraceStyleDetector: "16", linkBareUrlDetector: "17", linkMailtoDetector: "18", newlineCoalescer: "19", orderedList: "20", paragraph: "21", ref: "22", refImage: "23", refLink: "24", table: "25", tableSeparator: "26", text: "27", textEscaped: "28", textFormatted: "34", unorderedList: "30" };
+var i = ["allowFullScreen", "allowTransparency", "autoComplete", "autoFocus", "autoPlay", "cellPadding", "cellSpacing", "charSet", "classId", "colSpan", "contentEditable", "contextMenu", "crossOrigin", "encType", "formAction", "formEncType", "formMethod", "formNoValidate", "formTarget", "frameBorder", "hrefLang", "inputMode", "keyParams", "keyType", "marginHeight", "marginWidth", "maxLength", "mediaGroup", "minLength", "noValidate", "radioGroup", "readOnly", "rowSpan", "spellCheck", "srcDoc", "srcLang", "srcSet", "tabIndex", "useMap"].reduce((n2, t2) => (n2[t2.toLowerCase()] = t2, n2), { class: "className", for: "htmlFor" });
+var l = { amp: "&", apos: "'", gt: ">", lt: "<", nbsp: " ", quot: "“" };
+var f = ["style", "script", "pre"];
+var s = ["src", "href", "data", "formAction", "srcDoc", "action"];
+var _ = /([-A-Z0-9_:]+)(?:\s*=\s*(?:(?:"((?:\\.|[^"])*)")|(?:'((?:\\.|[^'])*)')|(?:\{((?:\\.|{[^}]*?}|[^}])*)\})))?/gi;
+var d = /\n{2,}$/;
+var p = /^(\s*>[\s\S]*?)(?=\n\n|$)/;
+var y = /^ *> ?/gm;
+var h = /^(?:\[!([^\]]*)\]\n)?([\s\S]*)/;
+var m = /^ {2,}\n/;
+var g = /^(?:([-*_])( *\1){2,}) *(?:\n *)+\n/;
+var k = /^(?: {1,3})?(`{3,}|~{3,}) *(\S+)? *([^\n]*?)?\n([\s\S]*?)(?:\1\n?|$)/;
+var v = /^(?: {4}[^\n]+\n*)+(?:\n *)+\n?/;
+var x = /^(`+)((?:\\`|(?!\1)`|[^`])+)\1/;
+var q = /^(?:\n *)*\n/;
+var b = /\r\n?/g;
+var S = /^\[\^([^\]]+)](:(.*)((\n+ {4,}.*)|(\n(?!\[\^).+))*)/;
+var $ = /^\[\^([^\]]+)]/;
+var z = /\f/g;
+var A = /^---[ \t]*\n(.|\n)*\n---[ \t]*\n/;
+var E = /^\[(x|\s)\]/;
+var R = /^(#{1,6}) *([^\n]+?)(?: +#*)?(?:\n *)*(?:\n|$)/;
+var w = /^ *(#{1,6}) +([^\n]+?)(?: +#*)?(?:\n *)*(?:\n|$)/;
+var L = /^([^\n]+)\n *(=|-)\2{2,} *\n/;
+var B = /^<([a-z][^ >/]*) ?((?:[^>]*[^/])?)>/i;
+function C(n2) {
+  const t2 = B.exec(n2);
+  if (!t2) return null;
+  const r2 = t2[1], e2 = r2.toLowerCase(), o2 = e2.length + 1;
+  let u2 = t2[0].length;
+  "\n" === n2[u2] && u2++;
+  const a2 = u2;
+  let c2 = u2, i2 = 1;
+  const l2 = n2.length;
+  for (; i2 > 0; ) {
+    const t3 = n2.indexOf("<", u2);
+    if (-1 === t3) return null;
+    let a3 = -1, f3 = -1;
+    if ("/" === n2[t3 + 1]) f3 = t3;
+    else if (n2[t3 + 1] === e2[0] || n2[t3 + 1] === r2[0]) {
+      let u3 = true;
+      for (let o3 = 0; o3 < e2.length; o3++) {
+        const a4 = n2[t3 + 1 + o3];
+        if (a4 !== e2[o3] && a4 !== r2[o3]) {
+          u3 = false;
+          break;
+        }
+      }
+      !u3 || " " !== n2[t3 + o2] && ">" !== n2[t3 + o2] || (a3 = t3);
+    }
+    if (-1 !== a3 || -1 !== f3) if (-1 !== a3 && (-1 === f3 || a3 < f3)) u2 = a3 + o2 + 1, i2++;
+    else {
+      let t4 = f3 + 2;
+      for (; t4 < l2; ) {
+        const r3 = n2[t4];
+        if (" " !== r3 && "	" !== r3 && "\n" !== r3 && "\r" !== r3) break;
+        t4++;
+      }
+      if (t4 + e2.length > l2) return null;
+      let o3 = true;
+      for (let u3 = 0; u3 < e2.length; u3++) {
+        const a4 = n2[t4 + u3];
+        if (a4 !== e2[u3] && a4 !== r2[u3]) {
+          o3 = false;
+          break;
+        }
+      }
+      if (!o3) {
+        u2 = t4;
+        continue;
+      }
+      for (t4 += e2.length; t4 < l2; ) {
+        const r3 = n2[t4];
+        if (" " !== r3 && "	" !== r3 && "\n" !== r3 && "\r" !== r3) break;
+        t4++;
+      }
+      if (t4 >= l2 || ">" !== n2[t4]) {
+        u2 = t4;
+        continue;
+      }
+      c2 = f3, u2 = t4 + 1, i2--;
+    }
+    else u2 = t3 + 1;
+  }
+  let f2 = 0;
+  for (; u2 + f2 < l2 && "\n" === n2[u2 + f2]; ) f2++;
+  return [n2.slice(0, u2 + f2), r2, t2[2], n2.slice(a2, c2)];
+}
+var I = /&([a-z0-9]+|#[0-9]{1,6}|#x[0-9a-fA-F]{1,6});/gi;
+var M = /^<!--[\s\S]*?(?:-->)/;
+var T = /^(data|aria|x)-[a-z_][a-z\d_.-]*$/;
+var F = /^ *<([a-z][a-z0-9:]*)(?:\s+((?:<.*?>|[^>])*))?\/?>(?!<\/\1>)(\s*\n)?/i;
+var O = /^\{.*\}$/;
+var P = /^(https?:\/\/[^\s<]+[^<.,:;"')\]\s])/;
+var j = /^<([^ >]+[:@\/][^ >]+)>/;
+var D = /-([a-z])?/gi;
+var Z = /^(\|.*)\n(?: *(\|? *[-:]+ *\|[-| :]*)\n((?:.*\|.*\n)*))?\n?/;
+var N = /^[^\n]+(?:  \n|\n{2,})/;
+var G = /^\[([^\]]*)\]:\s+<?([^\s>]+)>?\s*("([^"]*)")?/;
+var U = /^!\[([^\]]*)\] ?\[([^\]]*)\]/;
+var V = /^\[([^\]]*)\] ?\[([^\]]*)\]/;
+var H = /(\n|^[-*]\s|^#|^ {2,}|^-{2,}|^>\s)/;
+var Q = /\t/g;
+var W = /(^ *\||\| *$)/g;
+var J = /^ *:-+: *$/;
+var K = /^ *:-+ *$/;
+var X = /^ *-+: *$/;
+var Y = /^(:[a-zA-Z0-9-_]+:)/;
+var nn = /^\\([^0-9A-Za-z\s])/;
+var tn = /\\([^0-9A-Za-z\s])/g;
+var rn = /^[\s\S](?:(?!  \n|[0-9]\.|http)[^=*_~\-\n:<`\\\[!])*/;
+var en = /^\n+/;
+var on = /^([ \t]*)/;
+var un = /(?:^|\n)( *)$/;
+var an = "(?:\\d+\\.)";
+var cn = "(?:[*+-])";
+function ln(n2) {
+  return "( *)(" + (1 === n2 ? an : cn) + ") +";
+}
+var fn = ln(1);
+var sn = ln(2);
+function _n(n2) {
+  return RegExp("^" + (1 === n2 ? fn : sn));
+}
+var dn = _n(1);
+var pn = _n(2);
+function yn(n2) {
+  return RegExp("^" + (1 === n2 ? fn : sn) + "[^\\n]*(?:\\n(?!\\1" + (1 === n2 ? an : cn) + " )[^\\n]*)*(\\n|$)", "gm");
+}
+var hn = yn(1);
+var mn = yn(2);
+function gn(n2) {
+  const t2 = 1 === n2 ? an : cn;
+  return RegExp("^( *)(" + t2 + ") [\\s\\S]+?(?:\\n{2,}(?! )(?!\\1" + t2 + " (?!" + t2 + " ))\\n*|\\s*\\n*$)");
+}
+var kn = gn(1);
+var vn = gn(2);
+function xn(n2, t2) {
+  const r2 = 1 === t2, e2 = r2 ? kn : vn, o2 = r2 ? hn : mn, u2 = r2 ? dn : pn;
+  return { t: (n3) => u2.test(n3), o: In(function(n3, t3) {
+    const r3 = un.exec(t3.prevCapture);
+    return r3 && (t3.list || !t3.inline && !t3.simple) ? e2.exec(n3 = r3[1] + n3) : null;
+  }), u: 1, i(n3, t3, e3) {
+    const a2 = r2 ? +n3[2] : void 0, c2 = n3[0].replace(d, "\n").match(o2), i2 = u2.exec(c2[0]), l2 = RegExp("^ {1," + (i2 ? i2[0].length : 0) + "}", "gm");
+    let f2 = false;
+    return { items: c2.map(function(n4, r3) {
+      const o3 = n4.replace(l2, "").replace(u2, ""), a3 = r3 === c2.length - 1, i3 = An(o3, "\n\n") || a3 && f2;
+      f2 = i3;
+      const s2 = e3.inline, _2 = e3.list;
+      let d2;
+      e3.list = true, i3 ? (e3.inline = false, d2 = $n(o3) + "\n\n") : (e3.inline = true, d2 = $n(o3));
+      const p2 = t3(d2, e3);
+      return e3.inline = s2, e3.list = _2, p2;
+    }), ordered: r2, start: a2 };
+  } };
+}
+var qn = RegExp(`^\\[((?:\\[[^\\[\\]]*(?:\\[[^\\[\\]]*\\][^\\[\\]]*)*\\]|[^\\[\\]])*)\\]\\(\\s*<?((?:\\([^)]*\\)|[^\\s\\\\]|\\\\.)*?)>?(?:\\s+['"]([\\s\\S]*?)['"])?\\s*\\)`);
+var bn = /^!\[(.*?)\]\( *((?:\([^)]*\)|[^() ])*) *"?([^)"]*)?"?\)/;
+function Sn(n2) {
+  return "string" == typeof n2;
+}
+function $n(n2) {
+  let t2 = n2.length;
+  for (; t2 > 0 && n2[t2 - 1] <= " "; ) t2--;
+  return n2.slice(0, t2);
+}
+function zn(n2, t2) {
+  return n2.startsWith(t2);
+}
+function An(n2, t2) {
+  return -1 !== n2.indexOf(t2);
+}
+function En(n2, t2, r2) {
+  if (Array.isArray(r2)) {
+    for (let t3 = 0; t3 < r2.length; t3++) if (zn(n2, r2[t3])) return true;
+    return false;
+  }
+  return r2(n2, t2);
+}
+function Rn(n2) {
+  return n2.replace(/[ÀÁÂÃÄÅàáâãäåæÆ]/g, "a").replace(/[çÇ]/g, "c").replace(/[ðÐ]/g, "d").replace(/[ÈÉÊËéèêë]/g, "e").replace(/[ÏïÎîÍíÌì]/g, "i").replace(/[Ññ]/g, "n").replace(/[øØœŒÕõÔôÓóÒò]/g, "o").replace(/[ÜüÛûÚúÙù]/g, "u").replace(/[ŸÿÝý]/g, "y").replace(/[^a-z0-9- ]/gi, "").replace(/ /gi, "-").toLowerCase();
+}
+function wn(n2) {
+  return X.test(n2) ? "right" : J.test(n2) ? "center" : K.test(n2) ? "left" : null;
+}
+function Ln(n2, t2, r2, e2) {
+  const o2 = r2.inTable;
+  r2.inTable = true;
+  let u2 = [[]], a2 = "";
+  function c2() {
+    if (!a2) return;
+    const n3 = u2[u2.length - 1];
+    n3.push.apply(n3, t2(a2, r2)), a2 = "";
+  }
+  return n2.trim().split(/(`[^`]*`|\\\||\|)/).filter(Boolean).forEach((n3, t3, r3) => {
+    "|" === n3.trim() && (c2(), e2) ? 0 !== t3 && t3 !== r3.length - 1 && u2.push([]) : a2 += n3;
+  }), c2(), r2.inTable = o2, u2;
+}
+function Bn(n2, t2, r2) {
+  r2.inline = true;
+  const e2 = n2[2] ? n2[2].replace(W, "").split("|").map(wn) : [], o2 = n2[3] ? (function(n3, t3, r3) {
+    return n3.trim().split("\n").map(function(n4) {
+      return Ln(n4, t3, r3, true);
+    });
+  })(n2[3], t2, r2) : [], u2 = Ln(n2[1], t2, r2, !!o2.length);
+  return r2.inline = false, o2.length ? { align: e2, cells: o2, header: u2, type: "25" } : { children: u2, type: "21" };
+}
+function Cn(n2, t2) {
+  return null == n2.align[t2] ? {} : { textAlign: n2.align[t2] };
+}
+function In(n2) {
+  return n2.inline = 1, n2;
+}
+function Mn(n2) {
+  return In(function(t2, r2) {
+    return r2.inline ? n2.exec(t2) : null;
+  });
+}
+function Tn(n2) {
+  return In(function(t2, r2) {
+    return r2.inline || r2.simple ? n2.exec(t2) : null;
+  });
+}
+function Fn(n2) {
+  return function(t2, r2) {
+    return r2.inline || r2.simple ? null : n2.exec(t2);
+  };
+}
+function On(n2) {
+  return In(function(t2) {
+    return n2.exec(t2);
+  });
+}
+var Pn = /(javascript|vbscript|data(?!:image)):/i;
+function jn(n2) {
+  try {
+    const t2 = decodeURIComponent(n2).replace(/[^A-Za-z0-9/:]/g, "");
+    if (Pn.test(t2)) return null;
+  } catch (n3) {
+    return null;
+  }
+  return n2;
+}
+function Dn(n2) {
+  return n2 ? n2.replace(tn, "$1") : n2;
+}
+function Zn(n2, t2, r2) {
+  const e2 = r2.inline || false, o2 = r2.simple || false;
+  r2.inline = true, r2.simple = true;
+  const u2 = n2(t2, r2);
+  return r2.inline = e2, r2.simple = o2, u2;
+}
+function Nn(n2, t2, r2) {
+  const e2 = r2.inline || false, o2 = r2.simple || false;
+  r2.inline = false, r2.simple = true;
+  const u2 = n2(t2, r2);
+  return r2.inline = e2, r2.simple = o2, u2;
+}
+function Gn(n2, t2, r2) {
+  const e2 = r2.inline || false;
+  r2.inline = false;
+  const o2 = n2(t2, r2);
+  return r2.inline = e2, o2;
+}
+var Un = (n2, t2, r2) => ({ children: Zn(t2, n2[2], r2) });
+function Vn() {
+  return {};
+}
+function Hn(...n2) {
+  return n2.filter(Boolean).join(" ");
+}
+function Qn(n2, t2, r2) {
+  let e2 = n2;
+  const o2 = t2.split(".");
+  for (; o2.length && (e2 = e2[o2[0]], void 0 !== e2); ) o2.shift();
+  return e2 || r2;
+}
+function Wn(n2, t2, r2, e2) {
+  if (!t2 || !t2.trim()) return null;
+  const o2 = t2.match(_);
+  return o2 ? o2.reduce(function(t3, o3) {
+    const u2 = o3.indexOf("=");
+    if (-1 !== u2) {
+      const a2 = (function(n3) {
+        return -1 !== n3.indexOf("-") && null === n3.match(T) && (n3 = n3.replace(D, function(n4, t4) {
+          return t4.toUpperCase();
+        })), n3;
+      })(o3.slice(0, u2)).trim(), c2 = i[a2] || a2;
+      if ("ref" === c2) return t3;
+      const l2 = t3[c2] = (function(n3, t4, r3, e3) {
+        return "style" === t4 ? (function(n4) {
+          const t5 = [];
+          if (!n4) return t5;
+          let r4 = "", e4 = 0, o4 = "";
+          for (let u4 = 0; u4 < n4.length; u4++) {
+            const a3 = n4[u4];
+            if ('"' === a3 || "'" === a3) o4 ? a3 === o4 && (o4 = "", e4--) : (o4 = a3, e4++);
+            else if ("(" === a3 && r4.endsWith("url")) e4++;
+            else if (")" === a3 && e4 > 0) e4--;
+            else if (";" === a3 && 0 === e4) {
+              const n5 = r4.indexOf(":");
+              n5 > 0 && t5.push([r4.slice(0, n5).trim(), r4.slice(n5 + 1).trim()]), r4 = "";
+              continue;
+            }
+            r4 += a3;
+          }
+          const u3 = r4.indexOf(":");
+          return u3 > 0 && t5.push([r4.slice(0, u3).trim(), r4.slice(u3 + 1).trim()]), t5;
+        })(r3).reduce(function(t5, [r4, o4]) {
+          return t5[r4.replace(/(-[a-z])/g, (n4) => n4[1].toUpperCase())] = e3(o4, n3, r4), t5;
+        }, {}) : -1 !== s.indexOf(t4) ? e3(Dn(r3), n3, t4) : (r3.match(O) && (r3 = Dn(r3.slice(1, r3.length - 1))), "true" === r3 || "false" !== r3 && r3);
+      })(n2, a2, (function(n3) {
+        const t4 = n3[0];
+        return ('"' === t4 || "'" === t4) && n3.length >= 2 && n3[n3.length - 1] === t4 ? n3.slice(1, -1) : n3;
+      })(o3.slice(u2 + 1).trim()), r2);
+      "string" == typeof l2 && (B.test(l2) || F.test(l2)) && (t3[c2] = e2(l2.trim()));
+    } else "style" !== o3 && (t3[i[o3] || o3] = true);
+    return t3;
+  }, {}) : null;
+}
+function Jn(n2, t2) {
+  for (let r2 = 0; r2 < n2.length; r2++) if (n2[r2].test(t2)) return true;
+  return false;
+}
+function Kn(r2 = "", e2 = {}) {
+  e2.overrides = e2.overrides || {}, e2.namedCodesToUnicode = e2.namedCodesToUnicode ? t({}, l, e2.namedCodesToUnicode) : l;
+  const o2 = e2.slugify || Rn, a2 = e2.sanitizer || jn, c2 = e2.createElement || n.createElement, i2 = [p, k, v, e2.enforceAtxHeadings ? w : R, L, Z, kn, vn], s2 = [...i2, N, B, M, F];
+  function _2(n2, r3, ...o3) {
+    const u2 = Qn(e2.overrides, n2 + ".props", {});
+    return c2((function(n3, t2) {
+      const r4 = Qn(t2, n3);
+      return r4 ? "function" == typeof r4 || "object" == typeof r4 && "render" in r4 ? r4 : Qn(t2, n3 + ".component", n3) : n3;
+    })(n2, e2.overrides), t({}, r3, u2, { className: Hn(null == r3 ? void 0 : r3.className, u2.className) || void 0 }), ...o3);
+  }
+  function d2(n2) {
+    n2 = n2.replace(A, "");
+    let r3 = false;
+    e2.forceInline ? r3 = true : e2.forceBlock || (r3 = false === H.test(n2));
+    const u2 = W2(r3 ? n2 : $n(n2).replace(en, "") + "\n\n", { inline: r3 });
+    if (e2.ast) return u2;
+    const a3 = J2(u2);
+    for (; Sn(a3[a3.length - 1]) && !a3[a3.length - 1].trim(); ) a3.pop();
+    if (T2.length && a3.push(_2("footer", { key: "footer" }, T2.map(function(n3) {
+      return _2("div", { id: o2(n3.identifier, Rn), key: n3.identifier }, n3.identifier, J2(W2(n3.footnote, { inline: true })));
+    }))), null === e2.wrapper) return a3;
+    const i3 = e2.wrapper || (r3 ? "span" : "div");
+    let l2;
+    if (a3.length > 1 || e2.forceWrapper) l2 = a3;
+    else {
+      if (1 === a3.length) return l2 = a3[0], "string" == typeof l2 ? _2("span", { key: "outer" }, l2) : l2;
+      l2 = null;
+    }
+    return c2(i3, t({ key: "outer" }, e2.wrapperProps), l2);
+  }
+  const T2 = [], O2 = {}, D2 = { 0: { t: [">"], o: Fn(p), u: 1, i(n2, t2, r3) {
+    const [, e3, o3] = n2[0].replace(y, "").match(h);
+    return { alert: e3, children: t2(o3, r3) };
+  } }, 1: { t: ["  "], o: Mn(m), u: 1, i: Vn }, 2: { t: function(n2, t2) {
+    if (t2.inline || t2.simple) return false;
+    var r3 = n2[0];
+    return "-" === r3 || "*" === r3 || "_" === r3;
+  }, o: Fn(g), u: 1, i: Vn }, 3: { t: ["    "], o: Fn(v), u: 0, i: (n2) => ({ lang: void 0, text: Dn($n(n2[0].replace(/^ {4}/gm, ""))) }) }, 4: { t: ["```", "~~~"], o: Fn(k), u: 0, i: (n2) => ({ attrs: Wn("code", n2[3] || "", a2, d2), lang: n2[2] || void 0, text: n2[4], type: "3" }) }, 5: { t: ["`"], o: Tn(x), u: 3, i: (n2) => ({ text: Dn(n2[2]) }) }, 6: { t: ["[^"], o: Fn(S), u: 0, i: (n2) => (T2.push({ footnote: n2[2], identifier: n2[1] }), {}) }, 7: { t: ["[^"], o: Mn($), u: 1, i: (n2) => ({ target: "#" + o2(n2[1], Rn), text: n2[1] }) }, 8: { t: ["[ ]", "[x]"], o: Mn(E), u: 1, i: (n2) => ({ completed: "x" === n2[1].toLowerCase() }) }, 9: { t: ["#"], o: Fn(e2.enforceAtxHeadings ? w : R), u: 1, i: (n2, t2, r3) => ({ children: Zn(t2, n2[2], r3), id: o2(n2[2], Rn), level: n2[1].length }) }, 10: { t: (n2) => {
+    const t2 = n2.indexOf("\n");
+    return t2 > 0 && t2 < n2.length - 1 && ("=" === n2[t2 + 1] || "-" === n2[t2 + 1]);
+  }, o: Fn(L), u: 1, i: (n2, t2, r3) => ({ children: Zn(t2, n2[1], r3), level: "=" === n2[2] ? 1 : 2, type: "9" }) }, 11: { t: ["<"], o: In(C), u: 1, i(n2, t2, r3) {
+    const [, e3] = n2[3].match(on), o3 = RegExp("^" + e3, "gm"), u2 = n2[3].replace(o3, ""), c3 = Jn(s2, u2) ? Gn : Zn, i3 = n2[1].toLowerCase(), l2 = -1 !== f.indexOf(i3), _3 = (l2 ? i3 : n2[1]).trim(), p2 = { attrs: Wn(_3, n2[2], a2, d2), noInnerParse: l2, tag: _3 };
+    if (r3.inAnchor = r3.inAnchor || "a" === i3, l2) p2.text = n2[3];
+    else {
+      const n3 = r3.inHTML;
+      r3.inHTML = true, p2.children = c3(t2, u2, r3), r3.inHTML = n3;
+    }
+    return r3.inAnchor = false, p2;
+  } }, 13: { t: ["<"], o: On(F), u: 1, i(n2) {
+    const t2 = n2[1].trim();
+    return { attrs: Wn(t2, n2[2] || "", a2, d2), tag: t2 };
+  } }, 12: { t: ["<!--"], o: On(M), u: 1, i: () => ({}) }, 14: { t: ["!["], o: Tn(bn), u: 1, i: (n2) => ({ alt: Dn(n2[1]), target: Dn(n2[2]), title: Dn(n2[3]) }) }, 15: { t: ["["], o: Mn(qn), u: 3, i: (n2, t2, r3) => ({ children: Nn(t2, n2[1], r3), target: Dn(n2[2]), title: Dn(n2[3]) }) }, 16: { t: function(n2, t2) {
+    return !(!t2.inline || t2.inAnchor) && "<" === n2[0] && (An(n2, ":") || An(n2, "@") || An(n2, "/"));
+  }, o: Mn(j), u: 0, i(n2) {
+    let t2 = n2[1], r3 = false;
+    return An(t2, "@") && !An(t2, "//") && (r3 = true, t2 = t2.replace("mailto:", "")), { children: [{ text: t2, type: "27" }], target: r3 ? "mailto:" + t2 : t2, type: "15" };
+  } }, 17: { t: (n2, t2) => !t2.inAnchor && !e2.disableAutoLink && zn(n2, "http"), o: Mn(P), u: 0, i: (n2) => ({ children: [{ text: n2[1], type: "27" }], target: n2[1], title: void 0, type: "15" }) }, 20: xn(0, 1), 30: xn(0, 2), 19: { t: ["\n"], o: Fn(q), u: 3, i: Vn }, 21: { t: function(n2, t2) {
+    return !t2.inline && !t2.simple;
+  }, o: In(function(n2, t2) {
+    if (t2.inline || t2.simple || t2.inHTML && !An(n2, "\n\n") && !An(t2.prevCapture, "\n\n")) return null;
+    let r3 = "", e3 = 0;
+    for (; ; ) {
+      const t3 = n2.indexOf("\n", e3), o4 = n2.slice(e3, -1 === t3 ? void 0 : t3 + 1), u2 = n2[e3];
+      if ((">" === u2 || "#" === u2 || "|" === u2 || "`" === u2 || "~" === u2 || "*" === u2 || "-" === u2 || "_" === u2 || " " === u2) && Jn(i2, o4)) break;
+      if (r3 += o4, -1 === t3 || !o4.trim()) break;
+      e3 = t3 + 1;
+    }
+    const o3 = $n(r3);
+    return "" === o3 ? null : [r3, , o3];
+  }), u: 3, i: Un }, 22: { t: ["["], o: Mn(G), u: 0, i: (n2) => (O2[n2[1]] = { target: n2[2], title: n2[4] }, {}) }, 23: { t: ["!["], o: Tn(U), u: 0, i: (n2) => ({ alt: n2[1] ? Dn(n2[1]) : void 0, ref: n2[2] }) }, 24: { t: (n2) => "[" === n2[0] && !An(n2, "]("), o: Mn(V), u: 0, i: (n2, t2, r3) => ({ children: t2(n2[1], r3), fallbackChildren: n2[0], ref: n2[2] }) }, 25: { t: ["|"], o: Fn(Z), u: 1, i: Bn }, 27: { o: In(function(n2, t2) {
+    let r3;
+    return zn(n2, ":") && (r3 = Y.exec(n2)), r3 || rn.exec(n2);
+  }), u: 4, i(n2) {
+    const t2 = n2[0];
+    return { text: An(t2, "&") ? t2.replace(I, (n3, t3) => e2.namedCodesToUnicode[t3] || n3) : t2 };
+  } }, 34: { t: ["*", "_", "~", "="], o: In(u), u: 2, i: (n2, t2, r3) => ({ children: t2(n2[2], r3), tag: n2[1] }) }, 28: { t: ["\\"], o: Tn(nn), u: 1, i: (n2) => ({ text: n2[1], type: "27" }) } };
+  true === e2.disableParsingRawHTML && (delete D2[11], delete D2[13]);
+  const W2 = (function(n2) {
+    var t2 = Object.keys(n2);
+    function r3(e3, o3) {
+      var u2 = [];
+      if (o3.prevCapture = o3.prevCapture || "", e3.trim()) for (; e3; ) for (var a3 = 0; a3 < t2.length; ) {
+        var c3 = t2[a3], i3 = n2[c3];
+        if (!i3.t || En(e3, o3, i3.t)) {
+          var l2 = i3.o(e3, o3);
+          if (l2 && l2[0]) {
+            e3 = e3.substring(l2[0].length);
+            var f2 = i3.i(l2, r3, o3);
+            o3.prevCapture += l2[0], f2.type || (f2.type = c3), u2.push(f2);
+            break;
+          }
+          a3++;
+        } else a3++;
+      }
+      return o3.prevCapture = "", u2;
+    }
+    return t2.sort(function(t3, r4) {
+      return n2[t3].u - n2[r4].u || (t3 < r4 ? -1 : 1);
+    }), function(n3, t3) {
+      return r3((function(n4) {
+        return n4.replace(b, "\n").replace(z, "").replace(Q, "    ");
+      })(n3), t3);
+    };
+  })(D2), J2 = /* @__PURE__ */ (function(n2, r3, e3, o3, u2) {
+    function a3(n3) {
+      return Array.isArray(n3) ? n3.map((n4) => "text" in n4 ? n4.text : "") : "text" in n3 ? n3.text : "";
+    }
+    return function c3(i3, l2 = {}) {
+      const f2 = (l2.renderDepth || 0) + 1;
+      if (f2 > 2500) return a3(i3);
+      l2.renderDepth = f2;
+      try {
+        if (Array.isArray(i3)) {
+          const n3 = l2.key, t2 = [];
+          let r4 = false;
+          for (let n4 = 0; n4 < i3.length; n4++) {
+            l2.key = n4;
+            const e4 = c3(i3[n4], l2), o4 = Sn(e4);
+            o4 && r4 ? t2[t2.length - 1] += e4 : null !== e4 && t2.push(e4), r4 = o4;
+          }
+          return l2.key = n3, l2.renderDepth = f2 - 1, t2;
+        }
+        const a4 = (function(a5, c4, i4) {
+          const l3 = () => (function(n3, r4, e4, o4, u3, a6, c5) {
+            switch (n3.type) {
+              case "0": {
+                const t2 = { key: e4.key };
+                return n3.alert && (t2.className = "markdown-alert-" + a6(n3.alert.toLowerCase(), Rn), n3.children.unshift({ attrs: {}, children: [{ type: "27", text: n3.alert }], noInnerParse: true, type: "11", tag: "header" })), o4("blockquote", t2, r4(n3.children, e4));
+              }
+              case "1":
+                return o4("br", { key: e4.key });
+              case "2":
+                return o4("hr", { key: e4.key });
+              case "3":
+                return o4("pre", { key: e4.key }, o4("code", t({}, n3.attrs, { className: n3.lang ? "lang-" + n3.lang : "" }), n3.text));
+              case "5":
+                return o4("code", { key: e4.key }, n3.text);
+              case "7":
+                return o4("a", { key: e4.key, href: u3(n3.target, "a", "href") }, o4("sup", { key: e4.key }, n3.text));
+              case "8":
+                return o4("input", { checked: n3.completed, key: e4.key, readOnly: true, type: "checkbox" });
+              case "9":
+                return o4("h" + n3.level, { id: n3.id, key: e4.key }, r4(n3.children, e4));
+              case "11":
+                return o4(n3.tag, t({ key: e4.key }, n3.attrs), n3.text || (n3.children ? r4(n3.children, e4) : ""));
+              case "13":
+                return o4(n3.tag, t({}, n3.attrs, { key: e4.key }));
+              case "14":
+                return o4("img", { key: e4.key, alt: n3.alt || void 0, title: n3.title || void 0, src: u3(n3.target, "img", "src") });
+              case "15":
+                return o4("a", { key: e4.key, href: u3(n3.target, "a", "href"), title: n3.title }, r4(n3.children, e4));
+              case "23":
+                return c5[n3.ref] ? o4("img", { key: e4.key, alt: n3.alt, src: u3(c5[n3.ref].target, "img", "src"), title: c5[n3.ref].title }) : null;
+              case "24":
+                return c5[n3.ref] ? o4("a", { key: e4.key, href: u3(c5[n3.ref].target, "a", "href"), title: c5[n3.ref].title }, r4(n3.children, e4)) : o4("span", { key: e4.key }, n3.fallbackChildren);
+              case "25": {
+                const t2 = n3;
+                return o4("table", { key: e4.key }, o4("thead", null, o4("tr", null, t2.header.map(function(n4, u4) {
+                  return o4("th", { key: u4, style: Cn(t2, u4) }, r4(n4, e4));
+                }))), o4("tbody", null, t2.cells.map(function(n4, u4) {
+                  return o4("tr", { key: u4 }, n4.map(function(n5, u5) {
+                    return o4("td", { key: u5, style: Cn(t2, u5) }, r4(n5, e4));
+                  }));
+                })));
+              }
+              case "27":
+                return n3.text;
+              case "34":
+                return o4(n3.tag, { key: e4.key }, r4(n3.children, e4));
+              case "20":
+              case "30":
+                return o4(n3.ordered ? "ol" : "ul", { key: e4.key, start: "20" === n3.type ? n3.start : void 0 }, n3.items.map(function(n4, t2) {
+                  return o4("li", { key: t2 }, r4(n4, e4));
+                }));
+              case "19":
+                return "\n";
+              case "21":
+                return o4("p", { key: e4.key }, r4(n3.children, e4));
+              default:
+                return null;
+            }
+          })(a5, c4, i4, r3, e3, o3, u2);
+          return n2 ? n2(l3, a5, c4, i4) : l3();
+        })(i3, c3, l2);
+        return l2.renderDepth = f2 - 1, a4;
+      } catch (n3) {
+        if (n3 instanceof RangeError && n3.message.includes("Maximum call stack")) return a3(i3);
+        throw n3;
+      }
+    };
+  })(e2.renderRule, _2, a2, o2, O2);
+  return d2(r2);
+}
+var Xn = (n2) => {
+  let { children: r2, options: e2 } = n2, o2 = (function(n3, t2) {
+    if (null == n3) return {};
+    var r3 = {};
+    for (var e3 in n3) if ({}.hasOwnProperty.call(n3, e3)) {
+      if (-1 !== t2.indexOf(e3)) continue;
+      r3[e3] = n3[e3];
+    }
+    return r3;
+  })(n2, a);
+  return Kn(null == r2 ? "" : r2, t({}, e2, { wrapperProps: t({}, null == e2 ? void 0 : e2.wrapperProps, o2) }));
+};
+export {
+  c as RuleType,
+  Kn as compiler,
+  Xn as default,
+  jn as sanitizer,
+  Rn as slugify
+};
+//# sourceMappingURL=markdown-to-jsx.js.map

@@ -1,0 +1,315 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/screens/Login.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=cb385190"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("D:/SOEN/frontend/src/screens/Login.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+var _s = $RefreshSig$();
+import __vite__cjsImport3_react from "/node_modules/.vite/deps/react.js?v=cb385190"; const useContext = __vite__cjsImport3_react["useContext"]; const useState = __vite__cjsImport3_react["useState"];
+import { useNavigate } from "/node_modules/.vite/deps/react-router-dom.js?v=cb385190";
+import axios from "/src/config/axios.js";
+import { UserContext } from "/src/context/user.context.jsx";
+import SeamlessVideoBackdrop from "/src/components/SeamlessVideoBackdrop.tsx";
+const Login = () => {
+  _s();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const { setUser } = useContext(UserContext);
+  const navigate = useNavigate();
+  function submitHandler(e) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    axios.post("/users/login", { email, password }).then((res) => {
+      localStorage.setItem("token", res.data.token);
+      setUser(res.data.user);
+      navigate("/workspace", { replace: true });
+    }).catch((err) => {
+      setError(err.response?.data?.error || err.response?.data || "Could not sign in");
+    }).finally(() => {
+      setLoading(false);
+    });
+  }
+  return /* @__PURE__ */ jsxDEV("main", { className: "relative min-h-screen overflow-hidden bg-[#050505] font-body text-white", children: [
+    /* @__PURE__ */ jsxDEV(SeamlessVideoBackdrop, { src: "/soen-hero.mp4", className: "z-0 opacity-80", videoClassName: "scale-110" }, void 0, false, {
+      fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+      lineNumber: 57,
+      columnNumber: 7
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "absolute inset-0 z-[1] bg-[radial-gradient(circle_at_18%_18%,rgba(255,255,255,0.18),transparent_24%),linear-gradient(115deg,rgba(0,0,0,0.92)_0%,rgba(0,0,0,0.66)_42%,rgba(0,0,0,0.28)_100%)]" }, void 0, false, {
+      fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+      lineNumber: 58,
+      columnNumber: 7
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "absolute inset-x-0 top-0 z-[2] h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" }, void 0, false, {
+      fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+      lineNumber: 59,
+      columnNumber: 7
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "absolute bottom-10 left-10 z-[2] hidden h-40 w-40 rounded-full border border-white/15 md:block" }, void 0, false, {
+      fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+      lineNumber: 60,
+      columnNumber: 7
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "absolute right-10 top-24 z-[2] hidden h-64 w-64 rounded-full border border-white/10 md:block" }, void 0, false, {
+      fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+      lineNumber: 61,
+      columnNumber: 7
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "relative z-10 flex min-h-screen items-center justify-center px-5 py-8", children: /* @__PURE__ */ jsxDEV("section", { className: "grid w-full max-w-6xl overflow-hidden rounded-[28px] border border-white/15 bg-white/[0.08] quiet-glow backdrop-blur-2xl lg:grid-cols-[1fr_0.82fr]", children: [
+      /* @__PURE__ */ jsxDEV("div", { className: "hidden min-h-[620px] flex-col justify-between border-r border-white/10 p-10 lg:flex", children: [
+        /* @__PURE__ */ jsxDEV(
+          "button",
+          {
+            type: "button",
+            onClick: () => navigate("/"),
+            className: "w-fit text-xs uppercase tracking-[0.36em] text-white/55 transition hover:text-white",
+            children: "Back to SOEN"
+          },
+          void 0,
+          false,
+          {
+            fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+            lineNumber: 66,
+            columnNumber: 13
+          },
+          this
+        ),
+        /* @__PURE__ */ jsxDEV("div", { children: [
+          /* @__PURE__ */ jsxDEV("p", { className: "text-xs uppercase tracking-[0.46em] text-white/45", children: "Collaborative OS" }, void 0, false, {
+            fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+            lineNumber: 75,
+            columnNumber: 15
+          }, this),
+          /* @__PURE__ */ jsxDEV("h1", { className: "mt-6 max-w-xl font-display text-7xl font-normal leading-[0.92]", children: "Enter the quiet room where ideas become software." }, void 0, false, {
+            fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+            lineNumber: 76,
+            columnNumber: 15
+          }, this)
+        ] }, void 0, true, {
+          fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+          lineNumber: 74,
+          columnNumber: 13
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "grid grid-cols-3 gap-3 text-xs text-white/48", children: ["Rooms", "AI Build", "Live Preview"].map(
+          (item) => /* @__PURE__ */ jsxDEV("div", { className: "border-t border-white/15 pt-4", children: item }, item, false, {
+            fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+            lineNumber: 83,
+            columnNumber: 15
+          }, this)
+        ) }, void 0, false, {
+          fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+          lineNumber: 81,
+          columnNumber: 13
+        }, this)
+      ] }, void 0, true, {
+        fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+        lineNumber: 65,
+        columnNumber: 11
+      }, this),
+      /* @__PURE__ */ jsxDEV("form", { onSubmit: submitHandler, className: "flex min-h-[620px] flex-col justify-center p-7 sm:p-10", children: [
+        /* @__PURE__ */ jsxDEV(
+          "button",
+          {
+            type: "button",
+            onClick: () => navigate("/"),
+            className: "mb-10 w-fit text-xs uppercase tracking-[0.34em] text-white/55 transition hover:text-white lg:hidden",
+            children: "Back to SOEN"
+          },
+          void 0,
+          false,
+          {
+            fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+            lineNumber: 91,
+            columnNumber: 13
+          },
+          this
+        ),
+        /* @__PURE__ */ jsxDEV("p", { className: "text-xs uppercase tracking-[0.42em] text-white/45", children: "Sign in" }, void 0, false, {
+          fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+          lineNumber: 99,
+          columnNumber: 13
+        }, this),
+        /* @__PURE__ */ jsxDEV("h2", { className: "mt-4 font-display text-5xl font-normal leading-none sm:text-6xl", children: "Welcome back." }, void 0, false, {
+          fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+          lineNumber: 100,
+          columnNumber: 13
+        }, this),
+        /* @__PURE__ */ jsxDEV("p", { className: "mt-5 max-w-sm text-sm leading-6 text-white/55", children: "Continue to your SOEN collaborator workspace with projects, teammates, AI output, and previews ready in one place." }, void 0, false, {
+          fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+          lineNumber: 101,
+          columnNumber: 13
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "mt-10 space-y-4", children: [
+          /* @__PURE__ */ jsxDEV("label", { className: "block", children: [
+            /* @__PURE__ */ jsxDEV("span", { className: "text-xs uppercase tracking-[0.24em] text-white/45", children: "Email" }, void 0, false, {
+              fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+              lineNumber: 108,
+              columnNumber: 17
+            }, this),
+            /* @__PURE__ */ jsxDEV(
+              "input",
+              {
+                id: "login-email",
+                type: "email",
+                value: email,
+                onChange: (e) => setEmail(e.target.value),
+                className: "mt-2 h-12 w-full rounded-full border border-white/15 bg-black/35 px-5 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-white/60",
+                placeholder: "you@soen.dev",
+                autoComplete: "email",
+                required: true
+              },
+              void 0,
+              false,
+              {
+                fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+                lineNumber: 109,
+                columnNumber: 17
+              },
+              this
+            )
+          ] }, void 0, true, {
+            fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+            lineNumber: 107,
+            columnNumber: 15
+          }, this),
+          /* @__PURE__ */ jsxDEV("label", { className: "block", children: [
+            /* @__PURE__ */ jsxDEV("span", { className: "text-xs uppercase tracking-[0.24em] text-white/45", children: "Password" }, void 0, false, {
+              fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+              lineNumber: 122,
+              columnNumber: 17
+            }, this),
+            /* @__PURE__ */ jsxDEV(
+              "input",
+              {
+                id: "login-password",
+                type: "password",
+                value: password,
+                onChange: (e) => setPassword(e.target.value),
+                className: "mt-2 h-12 w-full rounded-full border border-white/15 bg-black/35 px-5 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-white/60",
+                placeholder: "Enter password",
+                autoComplete: "current-password",
+                required: true
+              },
+              void 0,
+              false,
+              {
+                fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+                lineNumber: 123,
+                columnNumber: 17
+              },
+              this
+            )
+          ] }, void 0, true, {
+            fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+            lineNumber: 121,
+            columnNumber: 15
+          }, this)
+        ] }, void 0, true, {
+          fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+          lineNumber: 106,
+          columnNumber: 13
+        }, this),
+        error && /* @__PURE__ */ jsxDEV("p", { className: "mt-4 text-sm text-red-200", children: error }, void 0, false, {
+          fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+          lineNumber: 136,
+          columnNumber: 23
+        }, this),
+        /* @__PURE__ */ jsxDEV(
+          "button",
+          {
+            id: "login-submit-btn",
+            type: "submit",
+            disabled: loading,
+            className: "mt-7 h-13 rounded-full bg-white px-8 text-sm font-semibold text-black transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60",
+            children: loading ? "Signing in..." : "Enter Workspace"
+          },
+          void 0,
+          false,
+          {
+            fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+            lineNumber: 138,
+            columnNumber: 13
+          },
+          this
+        ),
+        /* @__PURE__ */ jsxDEV("p", { className: "mt-6 text-center text-sm text-white/48", children: [
+          "New to SOEN?",
+          " ",
+          /* @__PURE__ */ jsxDEV(
+            "button",
+            {
+              type: "button",
+              onClick: () => navigate("/register"),
+              className: "font-medium text-white transition hover:text-white/75",
+              children: "Create an account"
+            },
+            void 0,
+            false,
+            {
+              fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+              lineNumber: 149,
+              columnNumber: 15
+            },
+            this
+          )
+        ] }, void 0, true, {
+          fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+          lineNumber: 147,
+          columnNumber: 13
+        }, this)
+      ] }, void 0, true, {
+        fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+        lineNumber: 90,
+        columnNumber: 11
+      }, this)
+    ] }, void 0, true, {
+      fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+      lineNumber: 64,
+      columnNumber: 9
+    }, this) }, void 0, false, {
+      fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+      lineNumber: 63,
+      columnNumber: 7
+    }, this)
+  ] }, void 0, true, {
+    fileName: "D:/SOEN/frontend/src/screens/Login.jsx",
+    lineNumber: 56,
+    columnNumber: 5
+  }, this);
+};
+_s(Login, "Kv1OzDWrkshs9ClfzLmGYFHjNdk=", false, function() {
+  return [useNavigate];
+});
+_c = Login;
+export default Login;
+var _c;
+$RefreshReg$(_c, "Login");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/SOEN/frontend/src/screens/Login.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/SOEN/frontend/src/screens/Login.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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U0E3RkY7QUFBQTtBQUFBO0FBQUE7QUFBQSxXQThGQSxLQS9GRjtBQUFBO0FBQUE7QUFBQTtBQUFBLFdBZ0dBO0FBQUEsT0F2R0Y7QUFBQTtBQUFBO0FBQUE7QUFBQSxTQXdHQTtBQUVKO0FBQUVWLEdBeElJRCxPQUFLO0FBQUEsVUFPUUosV0FBVztBQUFBO0FBQUFvQyxLQVB4QmhDO0FBMElOLGVBQWVBO0FBQU0sSUFBQWdDO0FBQUFDLGFBQUFELElBQUEiLCJuYW1lcyI6WyJ1c2VDb250ZXh0IiwidXNlU3RhdGUiLCJ1c2VOYXZpZ2F0ZSIsImF4aW9zIiwiVXNlckNvbnRleHQiLCJTZWFtbGVzc1ZpZGVvQmFja2Ryb3AiLCJMb2dpbiIsIl9zIiwiZW1haWwiLCJzZXRFbWFpbCIsInBhc3N3b3JkIiwic2V0UGFzc3dvcmQiLCJsb2FkaW5nIiwic2V0TG9hZGluZyIsImVycm9yIiwic2V0RXJyb3IiLCJzZXRVc2VyIiwibmF2aWdhdGUiLCJzdWJtaXRIYW5kbGVyIiwiZSIsInByZXZlbnREZWZhdWx0IiwicG9zdCIsInRoZW4iLCJyZXMiLCJsb2NhbFN0b3JhZ2UiLCJzZXRJdGVtIiwiZGF0YSIsInRva2VuIiwidXNlciIsInJlcGxhY2UiLCJjYXRjaCIsImVyciIsInJlc3BvbnNlIiwiZmluYWxseSIsIm1hcCIsIml0ZW0iLCJ0YXJnZXQiLCJ2YWx1ZSIsIl9jIiwiJFJlZnJlc2hSZWckIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIkxvZ2luLmpzeCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgeyB1c2VDb250ZXh0LCB1c2VTdGF0ZSB9IGZyb20gXCJyZWFjdFwiO1xuaW1wb3J0IHsgdXNlTmF2aWdhdGUgfSBmcm9tIFwicmVhY3Qtcm91dGVyLWRvbVwiO1xuaW1wb3J0IGF4aW9zIGZyb20gXCIuLi9jb25maWcvYXhpb3NcIjtcbmltcG9ydCB7IFVzZXJDb250ZXh0IH0gZnJvbSBcIi4uL2NvbnRleHQvdXNlci5jb250ZXh0XCI7XG5pbXBvcnQgU2VhbWxlc3NWaWRlb0JhY2tkcm9wIGZyb20gXCIuLi9jb21wb25lbnRzL1NlYW1sZXNzVmlkZW9CYWNrZHJvcFwiO1xuXG5jb25zdCBMb2dpbiA9ICgpID0+IHtcbiAgY29uc3QgW2VtYWlsLCBzZXRFbWFpbF0gPSB1c2VTdGF0ZShcIlwiKTtcbiAgY29uc3QgW3Bhc3N3b3JkLCBzZXRQYXNzd29yZF0gPSB1c2VTdGF0ZShcIlwiKTtcbiAgY29uc3QgW2xvYWRpbmcsIHNldExvYWRpbmddID0gdXNlU3RhdGUoZmFsc2UpO1xuICBjb25zdCBbZXJyb3IsIHNldEVycm9yXSA9IHVzZVN0YXRlKFwiXCIpO1xuXG4gIGNvbnN0IHsgc2V0VXNlciB9ID0gdXNlQ29udGV4dChVc2VyQ29udGV4dCk7XG4gIGNvbnN0IG5hdmlnYXRlID0gdXNlTmF2aWdhdGUoKTtcblxuICBmdW5jdGlvbiBzdWJtaXRIYW5kbGVyKGUpIHtcbiAgICBlLnByZXZlbnREZWZhdWx0KCk7XG4gICAgc2V0TG9hZGluZyh0cnVlKTtcbiAgICBzZXRFcnJvcihcIlwiKTtcblxuICAgIGF4aW9zXG4gICAgICAucG9zdChcIi91c2Vycy9sb2dpblwiLCB7IGVtYWlsLCBwYXNzd29yZCB9KVxuICAgICAgLnRoZW4oKHJlcykgPT4ge1xuICAgICAgICBsb2NhbFN0b3JhZ2Uuc2V0SXRlbShcInRva2VuXCIsIHJlcy5kYXRhLnRva2VuKTtcbiAgICAgICAgc2V0VXNlcihyZXMuZGF0YS51c2VyKTtcbiAgICAgICAgbmF2aWdhdGUoXCIvd29ya3NwYWNlXCIsIHsgcmVwbGFjZTogdHJ1ZSB9KTtcbiAgICAgIH0pXG4gICAgICAuY2F0Y2goKGVycikgPT4ge1xuICAgICAgICBzZXRFcnJvcihlcnIucmVzcG9uc2U/LmRhdGE/LmVycm9yIHx8IGVyci5yZXNwb25zZT8uZGF0YSB8fCBcIkNvdWxkIG5vdCBzaWduIGluXCIpO1xuICAgICAgfSlcbiAgICAgIC5maW5hbGx5KCgpID0+IHtcbiAgICAgICAgc2V0TG9hZGluZyhmYWxzZSk7XG4gICAgICB9KTtcbiAgfVxuXG4gIHJldHVybiAoXG4gICAgPG1haW4gY2xhc3NOYW1lPVwicmVsYXRpdmUgbWluLWgtc2NyZWVuIG92ZXJmbG93LWhpZGRlbiBiZy1bIzA1MDUwNV0gZm9udC1ib2R5IHRleHQtd2hpdGVcIj5cbiAgICAgIDxTZWFtbGVzc1ZpZGVvQmFja2Ryb3Agc3JjPVwiL3NvZW4taGVyby5tcDRcIiBjbGFzc05hbWU9XCJ6LTAgb3BhY2l0eS04MFwiIHZpZGVvQ2xhc3NOYW1lPVwic2NhbGUtMTEwXCIgLz5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYWJzb2x1dGUgaW5zZXQtMCB6LVsxXSBiZy1bcmFkaWFsLWdyYWRpZW50KGNpcmNsZV9hdF8xOCVfMTglLHJnYmEoMjU1LDI1NSwyNTUsMC4xOCksdHJhbnNwYXJlbnRfMjQlKSxsaW5lYXItZ3JhZGllbnQoMTE1ZGVnLHJnYmEoMCwwLDAsMC45MilfMCUscmdiYSgwLDAsMCwwLjY2KV80MiUscmdiYSgwLDAsMCwwLjI4KV8xMDAlKV1cIiAvPlxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJhYnNvbHV0ZSBpbnNldC14LTAgdG9wLTAgei1bMl0gaC1weCBiZy1ncmFkaWVudC10by1yIGZyb20tdHJhbnNwYXJlbnQgdmlhLXdoaXRlLzUwIHRvLXRyYW5zcGFyZW50XCIgLz5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYWJzb2x1dGUgYm90dG9tLTEwIGxlZnQtMTAgei1bMl0gaGlkZGVuIGgtNDAgdy00MCByb3VuZGVkLWZ1bGwgYm9yZGVyIGJvcmRlci13aGl0ZS8xNSBtZDpibG9ja1wiIC8+XG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cImFic29sdXRlIHJpZ2h0LTEwIHRvcC0yNCB6LVsyXSBoaWRkZW4gaC02NCB3LTY0IHJvdW5kZWQtZnVsbCBib3JkZXIgYm9yZGVyLXdoaXRlLzEwIG1kOmJsb2NrXCIgLz5cblxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJyZWxhdGl2ZSB6LTEwIGZsZXggbWluLWgtc2NyZWVuIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciBweC01IHB5LThcIj5cbiAgICAgICAgPHNlY3Rpb24gY2xhc3NOYW1lPVwiZ3JpZCB3LWZ1bGwgbWF4LXctNnhsIG92ZXJmbG93LWhpZGRlbiByb3VuZGVkLVsyOHB4XSBib3JkZXIgYm9yZGVyLXdoaXRlLzE1IGJnLXdoaXRlL1swLjA4XSBxdWlldC1nbG93IGJhY2tkcm9wLWJsdXItMnhsIGxnOmdyaWQtY29scy1bMWZyXzAuODJmcl1cIj5cbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImhpZGRlbiBtaW4taC1bNjIwcHhdIGZsZXgtY29sIGp1c3RpZnktYmV0d2VlbiBib3JkZXItciBib3JkZXItd2hpdGUvMTAgcC0xMCBsZzpmbGV4XCI+XG4gICAgICAgICAgICA8YnV0dG9uXG4gICAgICAgICAgICAgIHR5cGU9XCJidXR0b25cIlxuICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBuYXZpZ2F0ZShcIi9cIil9XG4gICAgICAgICAgICAgIGNsYXNzTmFtZT1cInctZml0IHRleHQteHMgdXBwZXJjYXNlIHRyYWNraW5nLVswLjM2ZW1dIHRleHQtd2hpdGUvNTUgdHJhbnNpdGlvbiBob3Zlcjp0ZXh0LXdoaXRlXCJcbiAgICAgICAgICAgID5cbiAgICAgICAgICAgICAgQmFjayB0byBTT0VOXG4gICAgICAgICAgICA8L2J1dHRvbj5cblxuICAgICAgICAgICAgPGRpdj5cbiAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPVwidGV4dC14cyB1cHBlcmNhc2UgdHJhY2tpbmctWzAuNDZlbV0gdGV4dC13aGl0ZS80NVwiPkNvbGxhYm9yYXRpdmUgT1M8L3A+XG4gICAgICAgICAgICAgIDxoMSBjbGFzc05hbWU9XCJtdC02IG1heC13LXhsIGZvbnQtZGlzcGxheSB0ZXh0LTd4bCBmb250LW5vcm1hbCBsZWFkaW5nLVswLjkyXVwiPlxuICAgICAgICAgICAgICAgIEVudGVyIHRoZSBxdWlldCByb29tIHdoZXJlIGlkZWFzIGJlY29tZSBzb2Z0d2FyZS5cbiAgICAgICAgICAgICAgPC9oMT5cbiAgICAgICAgICAgIDwvZGl2PlxuXG4gICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImdyaWQgZ3JpZC1jb2xzLTMgZ2FwLTMgdGV4dC14cyB0ZXh0LXdoaXRlLzQ4XCI+XG4gICAgICAgICAgICAgIHtbXCJSb29tc1wiLCBcIkFJIEJ1aWxkXCIsIFwiTGl2ZSBQcmV2aWV3XCJdLm1hcCgoaXRlbSkgPT4gKFxuICAgICAgICAgICAgICAgIDxkaXYga2V5PXtpdGVtfSBjbGFzc05hbWU9XCJib3JkZXItdCBib3JkZXItd2hpdGUvMTUgcHQtNFwiPlxuICAgICAgICAgICAgICAgICAge2l0ZW19XG4gICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICkpfVxuICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgICA8Zm9ybSBvblN1Ym1pdD17c3VibWl0SGFuZGxlcn0gY2xhc3NOYW1lPVwiZmxleCBtaW4taC1bNjIwcHhdIGZsZXgtY29sIGp1c3RpZnktY2VudGVyIHAtNyBzbTpwLTEwXCI+XG4gICAgICAgICAgICA8YnV0dG9uXG4gICAgICAgICAgICAgIHR5cGU9XCJidXR0b25cIlxuICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBuYXZpZ2F0ZShcIi9cIil9XG4gICAgICAgICAgICAgIGNsYXNzTmFtZT1cIm1iLTEwIHctZml0IHRleHQteHMgdXBwZXJjYXNlIHRyYWNraW5nLVswLjM0ZW1dIHRleHQtd2hpdGUvNTUgdHJhbnNpdGlvbiBob3Zlcjp0ZXh0LXdoaXRlIGxnOmhpZGRlblwiXG4gICAgICAgICAgICA+XG4gICAgICAgICAgICAgIEJhY2sgdG8gU09FTlxuICAgICAgICAgICAgPC9idXR0b24+XG5cbiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT1cInRleHQteHMgdXBwZXJjYXNlIHRyYWNraW5nLVswLjQyZW1dIHRleHQtd2hpdGUvNDVcIj5TaWduIGluPC9wPlxuICAgICAgICAgICAgPGgyIGNsYXNzTmFtZT1cIm10LTQgZm9udC1kaXNwbGF5IHRleHQtNXhsIGZvbnQtbm9ybWFsIGxlYWRpbmctbm9uZSBzbTp0ZXh0LTZ4bFwiPldlbGNvbWUgYmFjay48L2gyPlxuICAgICAgICAgICAgPHAgY2xhc3NOYW1lPVwibXQtNSBtYXgtdy1zbSB0ZXh0LXNtIGxlYWRpbmctNiB0ZXh0LXdoaXRlLzU1XCI+XG4gICAgICAgICAgICAgIENvbnRpbnVlIHRvIHlvdXIgU09FTiBjb2xsYWJvcmF0b3Igd29ya3NwYWNlIHdpdGggcHJvamVjdHMsIHRlYW1tYXRlcywgQUkgb3V0cHV0LCBhbmRcbiAgICAgICAgICAgICAgcHJldmlld3MgcmVhZHkgaW4gb25lIHBsYWNlLlxuICAgICAgICAgICAgPC9wPlxuXG4gICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cIm10LTEwIHNwYWNlLXktNFwiPlxuICAgICAgICAgICAgICA8bGFiZWwgY2xhc3NOYW1lPVwiYmxvY2tcIj5cbiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJ0ZXh0LXhzIHVwcGVyY2FzZSB0cmFja2luZy1bMC4yNGVtXSB0ZXh0LXdoaXRlLzQ1XCI+RW1haWw8L3NwYW4+XG4gICAgICAgICAgICAgICAgPGlucHV0XG4gICAgICAgICAgICAgICAgICBpZD1cImxvZ2luLWVtYWlsXCJcbiAgICAgICAgICAgICAgICAgIHR5cGU9XCJlbWFpbFwiXG4gICAgICAgICAgICAgICAgICB2YWx1ZT17ZW1haWx9XG4gICAgICAgICAgICAgICAgICBvbkNoYW5nZT17KGUpID0+IHNldEVtYWlsKGUudGFyZ2V0LnZhbHVlKX1cbiAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT1cIm10LTIgaC0xMiB3LWZ1bGwgcm91bmRlZC1mdWxsIGJvcmRlciBib3JkZXItd2hpdGUvMTUgYmctYmxhY2svMzUgcHgtNSB0ZXh0LXNtIHRleHQtd2hpdGUgb3V0bGluZS1ub25lIHRyYW5zaXRpb24gcGxhY2Vob2xkZXI6dGV4dC13aGl0ZS8yNSBmb2N1czpib3JkZXItd2hpdGUvNjBcIlxuICAgICAgICAgICAgICAgICAgcGxhY2Vob2xkZXI9XCJ5b3VAc29lbi5kZXZcIlxuICAgICAgICAgICAgICAgICAgYXV0b0NvbXBsZXRlPVwiZW1haWxcIlxuICAgICAgICAgICAgICAgICAgcmVxdWlyZWRcbiAgICAgICAgICAgICAgICAvPlxuICAgICAgICAgICAgICA8L2xhYmVsPlxuXG4gICAgICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9XCJibG9ja1wiPlxuICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRleHQteHMgdXBwZXJjYXNlIHRyYWNraW5nLVswLjI0ZW1dIHRleHQtd2hpdGUvNDVcIj5QYXNzd29yZDwvc3Bhbj5cbiAgICAgICAgICAgICAgICA8aW5wdXRcbiAgICAgICAgICAgICAgICAgIGlkPVwibG9naW4tcGFzc3dvcmRcIlxuICAgICAgICAgICAgICAgICAgdHlwZT1cInBhc3N3b3JkXCJcbiAgICAgICAgICAgICAgICAgIHZhbHVlPXtwYXNzd29yZH1cbiAgICAgICAgICAgICAgICAgIG9uQ2hhbmdlPXsoZSkgPT4gc2V0UGFzc3dvcmQoZS50YXJnZXQudmFsdWUpfVxuICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPVwibXQtMiBoLTEyIHctZnVsbCByb3VuZGVkLWZ1bGwgYm9yZGVyIGJvcmRlci13aGl0ZS8xNSBiZy1ibGFjay8zNSBweC01IHRleHQtc20gdGV4dC13aGl0ZSBvdXRsaW5lLW5vbmUgdHJhbnNpdGlvbiBwbGFjZWhvbGRlcjp0ZXh0LXdoaXRlLzI1IGZvY3VzOmJvcmRlci13aGl0ZS82MFwiXG4gICAgICAgICAgICAgICAgICBwbGFjZWhvbGRlcj1cIkVudGVyIHBhc3N3b3JkXCJcbiAgICAgICAgICAgICAgICAgIGF1dG9Db21wbGV0ZT1cImN1cnJlbnQtcGFzc3dvcmRcIlxuICAgICAgICAgICAgICAgICAgcmVxdWlyZWRcbiAgICAgICAgICAgICAgICAvPlxuICAgICAgICAgICAgICA8L2xhYmVsPlxuICAgICAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgICAgIHtlcnJvciAmJiA8cCBjbGFzc05hbWU9XCJtdC00IHRleHQtc20gdGV4dC1yZWQtMjAwXCI+e2Vycm9yfTwvcD59XG5cbiAgICAgICAgICAgIDxidXR0b25cbiAgICAgICAgICAgICAgaWQ9XCJsb2dpbi1zdWJtaXQtYnRuXCJcbiAgICAgICAgICAgICAgdHlwZT1cInN1Ym1pdFwiXG4gICAgICAgICAgICAgIGRpc2FibGVkPXtsb2FkaW5nfVxuICAgICAgICAgICAgICBjbGFzc05hbWU9XCJtdC03IGgtMTMgcm91bmRlZC1mdWxsIGJnLXdoaXRlIHB4LTggdGV4dC1zbSBmb250LXNlbWlib2xkIHRleHQtYmxhY2sgdHJhbnNpdGlvbiBob3ZlcjpzY2FsZS1bMS4wMl0gZGlzYWJsZWQ6Y3Vyc29yLW5vdC1hbGxvd2VkIGRpc2FibGVkOm9wYWNpdHktNjBcIlxuICAgICAgICAgICAgPlxuICAgICAgICAgICAgICB7bG9hZGluZyA/IFwiU2lnbmluZyBpbi4uLlwiIDogXCJFbnRlciBXb3Jrc3BhY2VcIn1cbiAgICAgICAgICAgIDwvYnV0dG9uPlxuXG4gICAgICAgICAgICA8cCBjbGFzc05hbWU9XCJtdC02IHRleHQtY2VudGVyIHRleHQtc20gdGV4dC13aGl0ZS80OFwiPlxuICAgICAgICAgICAgICBOZXcgdG8gU09FTj97XCIgXCJ9XG4gICAgICAgICAgICAgIDxidXR0b25cbiAgICAgICAgICAgICAgICB0eXBlPVwiYnV0dG9uXCJcbiAgICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBuYXZpZ2F0ZShcIi9yZWdpc3RlclwiKX1cbiAgICAgICAgICAgICAgICBjbGFzc05hbWU9XCJmb250LW1lZGl1bSB0ZXh0LXdoaXRlIHRyYW5zaXRpb24gaG92ZXI6dGV4dC13aGl0ZS83NVwiXG4gICAgICAgICAgICAgID5cbiAgICAgICAgICAgICAgICBDcmVhdGUgYW4gYWNjb3VudFxuICAgICAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICAgIDwvcD5cbiAgICAgICAgICA8L2Zvcm0+XG4gICAgICAgIDwvc2VjdGlvbj5cbiAgICAgIDwvZGl2PlxuICAgIDwvbWFpbj5cbiAgKTtcbn07XG5cbmV4cG9ydCBkZWZhdWx0IExvZ2luO1xuXG4iXSwiZmlsZSI6IkQ6L1NPRU4vZnJvbnRlbmQvc3JjL3NjcmVlbnMvTG9naW4uanN4In0=
